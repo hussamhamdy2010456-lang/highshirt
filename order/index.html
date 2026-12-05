@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>هاي شيرت | اطلب طبعتك</title>
+<meta name="description" content="اطلب طباعة DTF على التيشيرتات من هاي شيرت. اختار النوع والمقاس والكمية وابعت الطلب على واتساب في ثانية.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b0b;
+    --card:#141414;
+    --line:#262626;
+    --txt:#f4f4f2;
+    --muted:#9a9a96;
+    --green:#c8ff3d;
+    --green-dark:#0b0b0b;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--txt);
+    font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+    font-size:16px;
+    line-height:1.7;
+    padding:0 0 120px;
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:0 16px}
+  header{padding:28px 0 18px;text-align:center}
+  .brand{
+    display:inline-flex;align-items:center;gap:10px;
+    font-weight:900;font-size:26px;letter-spacing:-.5px;
+  }
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--green);display:inline-block}
+  .tag{color:var(--green);font-weight:700;font-size:15px;margin-top:2px}
+  .lead{color:var(--muted);font-size:14px;margin:10px auto 0;max-width:340px}
+  section{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:16px;
+    margin-top:14px;
+  }
+  .q{display:flex;align-items:baseline;gap:8px;margin:0 0 12px;font-weight:700;font-size:17px}
+  .q .n{
+    flex:0 0 auto;width:24px;height:24px;border-radius:8px;
+    background:var(--green);color:var(--green-dark);
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:900;
+  }
+  .hint{color:var(--muted);font-size:12.5px;font-weight:400;margin:6px 0 0}
+  .opts{display:grid;gap:8px}
+  .opt{
+    position:relative;display:flex;align-items:center;gap:10px;
+    border:1.5px solid var(--line);border-radius:12px;
+    padding:12px 14px;cursor:pointer;background:#101010;
+    transition:border-color .15s,background .15s;
+  }
+  .opt input{position:absolute;opacity:0;pointer-events:none}
+  .opt .mark{
+    width:20px;height:20px;border-radius:50%;border:2px solid #4a4a4a;flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .opt .mark::after{content:"";width:10px;height:10px;border-radius:50%;background:transparent}
+  .opt .t{display:block;font-weight:700;font-size:15px}
+  .opt .s{display:block;color:var(--muted);font-size:12.5px;font-weight:400;margin-top:2px;line-height:1.45}
+  .opt:has(input:checked){border-color:var(--green);background:#151a0c}
+  .opt:has(input:checked) .mark{border-color:var(--green)}
+  .opt:has(input:checked) .mark::after{background:var(--green)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    position:relative;border:1.5px solid var(--line);border-radius:999px;
+    padding:9px 16px;font-weight:700;font-size:14px;background:#101010;cursor:pointer;
+  }
+  .chip input{position:absolute;opacity:0;pointer-events:none}
+  .chip:has(input:checked){background:var(--green);border-color:var(--green);color:var(--green-dark)}
+  .qty{display:flex;align-items:center;gap:10px;margin-top:4px}
+  .qty button{
+    width:48px;height:48px;border-radius:12px;border:1.5px solid var(--line);
+    background:#101010;color:var(--txt);font-size:22px;font-weight:700;cursor:pointer;
+  }
+  .qty button:active{background:#1d1d1d}
+  .qty input{
+    flex:1;min-width:0;height:48px;text-align:center;font-size:19px;font-weight:900;
+    background:#101010;border:1.5px solid var(--line);border-radius:12px;color:var(--txt);
+    font-family:inherit;
+  }
+  input[type=text],textarea{
+    width:100%;background:#101010;border:1.5px solid var(--line);border-radius:12px;
+    color:var(--txt);font-family:inherit;font-size:15px;padding:12px 14px;
+  }
+  input[type=text]:focus,textarea:focus,.qty input:focus{outline:none;border-color:var(--green)}
+  textarea{min-height:88px;resize:vertical}
+  label.field{display:block;margin-top:12px}
+  label.field span{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+  label.field:first-child{margin-top:0}
+  .err{color:#ff7a7a;font-size:12.5px;margin-top:6px;display:none}
+  .err.show{display:block}
+  .cta{
+    position:fixed;inset-inline:0;bottom:0;z-index:20;
+    background:linear-gradient(180deg,rgba(11,11,11,0),rgba(11,11,11,.96) 40%);
+    padding:18px 16px calc(18px + env(safe-area-inset-bottom));
+  }
+  .cta .wrap{padding:0}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    width:100%;border:0;border-radius:14px;padding:17px 18px;
+    background:var(--green);color:var(--green-dark);
+    font-family:inherit;font-size:17px;font-weight:900;cursor:pointer;
+  }
+  .btn:active{transform:scale(.99)}
+  .btn.ghost{background:transparent;color:var(--txt);border:1.5px solid var(--line);margin-top:8px;font-weight:700;font-size:15px;padding:13px}
+  .foot{color:var(--muted);font-size:12.5px;text-align:center;margin-top:22px;line-height:1.9}
+  .foot a{color:var(--green);text-decoration:none;font-weight:700}
+  .note{
+    margin-top:14px;border:1px dashed #3a3a3a;border-radius:12px;padding:12px 14px;
+    color:var(--muted);font-size:12.5px;
+  }
+  .note b{color:var(--txt)}
+  @media (min-width:480px){
+    .opts.two{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="dot"></span> هاي شيرت</div>
+    <div class="tag">اطبع ستايلك</div>
+    <p class="lead">اختار التفاصيل تحت، وفي الآخر زرار واحد يفتح واتساب برسالة فيها طلبك جاهز. مفيش تسجيل ولا دفع أونلاين.</p>
+  </header>
+
+  <form id="orderForm" novalidate>
+
+    <section>
+      <h2 class="q"><span class="n">١</span> نوع التيشيرت</h2>
+      <div class="opts">
+        <label class="opt">
+          <input type="radio" name="garment" value="تيشيرت قطن" checked>
+          <span class="mark"></span>
+          <span><span class="t">تيشيرت قطن</span><span class="s">خام ناعم وبيتنفس</span></span>
+        </label>
+        <label class="opt">
+          <input type="radio" name="garment" value="تيشيرت بوليستر">
+          <span class="mark"></span>
+          <span><span class="t">تيشيرت بوليستر</span><span class="s">خفيف وسريع الجفاف</span></span>
+        </label>
+        <label class="opt">
+          <input type="radio" name="garment" value="تيشيرت أوفرسايز">
+          <span class="mark"></span>
+          <span><span class="t">أوفرسايز</span><span class="s">قصّة واسعة</span></span>
+        </label>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="q"><span class="n">٢</span> المقاس</h2>
+      <div class="chips" id="sizes">
+        <label class="chip"><input type="radio" name="size" value="S">S</label>
+        <label class="chip"><input type="radio" name="size" value="M">M</label>
+        <label class="chip"><input type="radio" name="size" value="L" checked>L</label>
+        <label class="chip"><input type="radio" name="size" value="XL">XL</label>
+        <label class="chip"><input type="radio" name="size" value="2XL">2XL</label>
+        <label class="chip"><input type="radio" name="size" value="3XL">3XL</label>
+        <label class="chip"><input type="radio" name="size" value="مش متأكد">مش متأكد</label>
+      </div>
+      <p class="hint">لو عايز مقاسات مختلفة لكل قطعة، اكتبها في الملاحظات في الآخر.</p>
+    </section>
+
+    <section>
+      <h2 class="q"><span class="n">٣</span> الكمية</h2>
+      <div class="qty">
+        <button type="button" id="minus" aria-label="أقل">−</button>
+        <input type="number" id="qty" value="1" min="1" max="500" inputmode="numeric" aria-label="الكمية">
+        <button type="button" id="plus" aria-label="أكتر">+</button>
+      </div>
+      <p class="hint">الكمية بتفرق في السعر، وهنأكدلك السعر النهائي على واتساب.</p>
+    </section>
+
+    <section>
+      <h2 class="q"><span class="n">٤</span> لون التيشيرت</h2>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="color" value="أسود" checked>أسود</label>
+        <label class="chip"><input type="radio" name="color" value="أبيض">أبيض</label>
+        <label class="chip"><input type="radio" name="color" value="رمادي">رمادي</label>
+        <label class="chip"><input type="radio" name="color" value="كحلي">كحلي</label>
+        <label class="chip"><input type="radio" name="color" value="بيج">بيج</label>
+        <label class="chip"><input type="radio" name="color" value="لون تاني" id="otherColorChip">لون تاني</label>
+      </div>
+      <label class="field" id="otherColorField" style="display:none">
+        <span>اكتب اللون</span>
+        <input type="text" id="otherColor" placeholder="مثال: أخضر زيتي">
+      </label>
+    </section>
+
+    <section>
+      <h2 class="q"><span class="n">٥</span> التصميم والطباعة</h2>
+      <div class="opts two">
+        <label class="opt">
+          <input type="radio" name="design" value="عندي التصميم جاهز" checked>
+          <span class="mark"></span>
+          <span class="t">عندي التصميم جاهز</span>
+        </label>
+        <label class="opt">
+          <input type="radio" name="design" value="محتاج تصميم">
+          <span class="mark"></span>
+          <span class="t">محتاج تصميم</span>
+        </label>
+      </div>
+
+      <p class="hint" style="margin-top:14px">مكان الطباعة</p>
+      <div class="chips" style="margin-top:8px">
+        <label class="chip"><input type="radio" name="place" value="أمام" checked>أمام</label>
+        <label class="chip"><input type="radio" name="place" value="ظهر">ظهر</label>
+        <label class="chip"><input type="radio" name="place" value="أمام وظهر">أمام وظهر</label>
+        <label class="chip"><input type="radio" name="place" value="كم">كم</label>
+      </div>
+
+      <label class="field">
+        <span>ملاحظات على التصميم (اختياري)</span>
+        <textarea id="notes" placeholder="مقاس الطباعة، مكانها، ألوانها، أي تفاصيل تانية..."></textarea>
+      </label>
+      <div class="note"><b>الملفات:</b> ابعت ملف التصميم على واتساب بعد ما تبعت الطلب (PNG أو PDF بجودة عالية أفضل).</div>
+    </section>
+
+    <section>
+      <h2 class="q"><span class="n">٦</span> بياناتك</h2>
+      <label class="field">
+        <span>الاسم</span>
+        <input type="text" id="name" autocomplete="name" placeholder="اسمك">
+      </label>
+      <label class="field">
+        <span>المنطقة</span>
+        <input type="text" id="area" autocomplete="address-level2" placeholder="مثال: الخانكة، القليوبية">
+      </label>
+      <p class="err" id="formErr">اكتب الاسم والمنطقة الأول علشان نعرف نوصلك.</p>
+    </section>
+
+  </form>
+
+  <p class="foot">
+    هاي شيرت · طباعة DTF على التيشيرتات · الخانكة، القليوبية<br>
+    واتساب: <a href="https://wa.me/201110896547" target="_blank" rel="noopener">01110896547</a>
+  </p>
+</div>
+
+<div class="cta">
+  <div class="wrap">
+    <button class="btn" id="sendBtn" type="button">اطلب على واتساب</button>
+    <button class="btn ghost" id="askBtn" type="button">عندي سؤال قبل ما أطلب</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var PHONE = "201110896547";
+  var qty = document.getElementById("qty");
+  var otherColorChip = document.getElementById("otherColorChip");
+  var otherColorField = document.getElementById("otherColorField");
+  var otherColor = document.getElementById("otherColor");
+  var formErr = document.getElementById("formErr");
+
+  document.getElementById("minus").addEventListener("click", function(){
+    var v = parseInt(qty.value || "1", 10) - 1;
+    qty.value = Math.max(1, v);
+  });
+  document.getElementById("plus").addEventListener("click", function(){
+    var v = parseInt(qty.value || "1", 10) + 1;
+    qty.value = Math.min(500, v);
+  });
+
+  otherColorChip.addEventListener("click", function(){
+    setTimeout(function(){
+      var on = otherColorChip.querySelector("input").checked;
+      otherColorField.style.display = on ? "block" : "none";
+      if (on) otherColor.focus();
+    }, 0);
+  });
+
+  function picked(name){
+    var el = document.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : "";
+  }
+
+  function buildMessage(){
+    var color = picked("color");
+    if (color === "لون تاني") {
+      var c = (otherColor.value || "").trim();
+      color = c ? "لون تاني: " + c : "لون تاني";
+    }
+    var lines = [
+      "طلب جديد من صفحة هاي شيرت",
+      "",
+      "الاسم: " + (document.getElementById("name").value || "").trim(),
+      "المنطقة: " + (document.getElementById("area").value || "").trim(),
+      "نوع التيشيرت: " + picked("garment"),
+      "المقاس: " + picked("size"),
+      "الكمية: " + (qty.value || "1"),
+      "اللون: " + color,
+      "التصميم: " + picked("design"),
+      "مكان الطباعة: " + picked("place")
+    ];
+    var notes = (document.getElementById("notes").value || "").trim();
+    if (notes) lines.push("ملاحظات: " + notes);
+    return lines.join("\n");
+  }
+
+  document.getElementById("sendBtn").addEventListener("click", function(){
+    var name = (document.getElementById("name").value || "").trim();
+    var area = (document.getElementById("area").value || "").trim();
+    if (!name || !area) {
+      formErr.classList.add("show");
+      document.getElementById(name ? "area" : "name").focus();
+      return;
+    }
+    formErr.classList.remove("show");
+    var url = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(buildMessage());
+    window.location.href = url;
+  });
+
+  document.getElementById("askBtn").addEventListener("click", function(){
+    var url = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent("السلام عليكم، عندي سؤال عن الطباعة على التيشيرتات.");
+    window.location.href = url;
+  });
+})();
+</script>
+</body>
+</html>
